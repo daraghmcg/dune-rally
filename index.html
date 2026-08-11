@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Dune Rally</title>
+<link rel="stylesheet" href="./src/styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div id="ui-root">
+
+    <section id="screen-title" class="screen">
+      <div class="title-wrap">
+        <h1 class="game-title">DUNE RALLY</h1>
+        <p class="game-subtitle">a racing game for Miles &amp; friends</p>
+        <p class="blink prompt">PRESS ENTER TO START</p>
+        <p class="controls-legend">
+          WASD / ARROWS drive &nbsp;&middot;&nbsp; SPACE handbrake &nbsp;&middot;&nbsp; SHIFT boost<br />
+          C camera &nbsp;&middot;&nbsp; R reset car &nbsp;&middot;&nbsp; ESC pause
+        </p>
+      </div>
+    </section>
+
+    <section id="screen-driver-select" class="screen hidden">
+      <h2 class="screen-heading">WHO'S PLAYING?</h2>
+      <div id="driver-list" class="driver-list"></div>
+      <p class="hint">&larr; &rarr; to choose &nbsp;&middot;&nbsp; ENTER to confirm</p>
+    </section>
+
+    <section id="screen-garage" class="screen hidden">
+      <div class="garage-header">
+        <h2 class="screen-heading">GARAGE</h2>
+        <div class="garage-stats">
+          <span id="garage-driver-name">-</span>
+          <span class="coin-pill">🪙 <span id="garage-coins">0</span></span>
+        </div>
+      </div>
+      <div id="car-list" class="car-list"></div>
+      <div class="car-detail" id="car-detail"></div>
+      <p class="hint">&larr; &rarr; browse &nbsp;&middot;&nbsp; ENTER select/buy &nbsp;&middot;&nbsp; ESC back</p>
+    </section>
+
+    <section id="screen-world-select" class="screen hidden">
+      <h2 class="screen-heading">CHOOSE WORLD</h2>
+      <div id="world-list" class="world-list"></div>
+      <p class="hint">&larr; &rarr; choose &nbsp;&middot;&nbsp; ENTER confirm &nbsp;&middot;&nbsp; ESC back</p>
+    </section>
+
+    <section id="hud" class="screen hidden hud">
+      <div class="hud-top-left">
+        <div id="hud-zone" class="hud-zone">DUNES</div>
+        <div id="hud-weather" class="hud-weather">☀️ CLEAR</div>
+      </div>
+      <div class="hud-top-right">
+        <div class="coin-pill">🪙 <span id="hud-coins">0</span></div>
+        <div id="hud-driver" class="hud-driver">MILES</div>
+        <div id="hud-mute" class="hud-mute" title="M to mute">🔊</div>
+      </div>
+      <canvas id="minimap" width="140" height="140"></canvas>
+      <div id="hud-banner" class="hud-banner hidden"></div>
+      <div id="hud-battle" class="hud-battle hidden"></div>
+      <div class="hud-bottom">
+        <div class="speedo">
+          <span id="hud-speed">0</span>
+          <span class="speedo-unit">km/h</span>
+        </div>
+        <div id="nitro-bar" class="nitro-bar"><div id="nitro-fill" class="nitro-fill"></div></div>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen hidden">
+      <h2 class="screen-heading">PAUSED</h2>
+      <div id="pause-list" class="pause-list">
+        <div class="pause-item" data-action="resume">Resume</div>
+        <div class="pause-item" data-action="garage">Back to Garage</div>
+        <div class="pause-item" data-action="world">Back to World Select</div>
+      </div>
+      <p class="hint">&uarr; &darr; choose &nbsp;&middot;&nbsp; ENTER confirm &nbsp;&middot;&nbsp; ESC resume</p>
+    </section>
+
+  </div>
+
+  <div id="loading">Loading Dune Rally&hellip;</div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
